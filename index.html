@@ -1,0 +1,142 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10251d">
+  <title>BibleChallenge</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">✝ BibleChallenge</div>
+    <button id="soundBtn" class="small-btn">🔊 Sound On</button>
+  </header>
+
+  <main class="container">
+    <section id="homeScreen">
+      <div class="hero">
+        <div class="cross">✝</div>
+        <p class="eyebrow">LEARN • PLAY • GROW</p>
+        <h1>How Well Do You Know the Bible?</h1>
+        <p>Explore Scripture, discover biblical details and challenge your understanding of God's Word.</p>
+        <div class="stats">
+          <div><strong id="totalPoints">0</strong><span>Total points</span></div>
+          <div><strong id="bestScore">0</strong><span>Best score</span></div>
+          <div><strong id="gamesPlayed">0</strong><span>Games played</span></div>
+        </div>
+      </div>
+
+      <h2 class="section-title">Choose Your Challenge</h2>
+
+      <div class="game-grid">
+        <button class="game-card" data-mode="character">
+          <span class="game-icon">👤</span>
+          <strong>Biblical People</strong>
+          <small>Test your knowledge of people, relationships, decisions and events.</small>
+          <span class="play-label">PLAY NOW →</span>
+        </button>
+
+        <button class="game-card" data-mode="scripture">
+          <span class="game-icon">📖</span>
+          <strong>Scripture Challenge</strong>
+          <small>Understand Scripture and identify its context, not just missing words.</small>
+          <span class="play-label">PLAY NOW →</span>
+        </button>
+
+        <button class="game-card" data-mode="timeline">
+          <span class="game-icon">⏳</span>
+          <strong>Bible History</strong>
+          <small>Test your knowledge of biblical events, periods and historical order.</small>
+          <span class="play-label">PLAY NOW →</span>
+        </button>
+
+        <button class="game-card featured-card" data-mode="deep">
+          <span class="game-icon">🧠</span>
+          <strong>Deep Bible Knowledge</strong>
+          <small>More challenging questions from across the Old and New Testaments.</small>
+          <span class="play-label">TAKE THE CHALLENGE →</span>
+        </button>
+      </div>
+
+      <section class="progress-card">
+        <h2>Your Progress</h2>
+        <div class="progress-grid">
+          <div><strong id="answered">0</strong><span>Questions answered</span></div>
+          <div><strong id="accuracy">0%</strong><span>Accuracy</span></div>
+          <div><strong id="level">Beginner</strong><span>Current level</span></div>
+        </div>
+        <button id="resetBtn" class="reset-btn">Reset my progress</button>
+      </section>
+    </section>
+
+    <section id="gameScreen" class="hidden">
+      <div class="game-heading">
+        <button id="backBtn" class="small-btn">← Home</button>
+        <span id="modeName">Bible Challenge</span>
+      </div>
+
+      <div class="game-info">
+        <span>Question <b id="questionNumber">1</b></span>
+        <span>Score: <b id="gameScore">0</b></span>
+        <span>Time: <b id="timer">15</b>s</span>
+      </div>
+
+      <div class="timer-track">
+        <div id="timerBar"></div>
+      </div>
+
+      <div class="question-card">
+        <p id="questionCategory" class="eyebrow">BIBLE KNOWLEDGE</p>
+        <h2 id="questionText">Your question will appear here.</h2>
+        <p id="questionReference" class="reference"></p>
+
+        <div id="answerOptions" class="options"></div>
+
+        <div id="feedback" class="feedback hidden"></div>
+
+        <div class="game-controls">
+          <button id="pauseBtn" class="pause-btn">Ⅱ Pause</button>
+          <button id="nextBtn" class="primary-btn hidden">Next Question →</button>
+        </div>
+
+        <div id="pauseOverlay" class="pause-overlay hidden">
+          <div>
+            <span class="pause-symbol">Ⅱ</span>
+            <h2>Game Paused</h2>
+            <p>Your remaining time has been saved.</p>
+            <button id="continueBtn" class="primary-btn">▶ Continue Game</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="hidden">
+      <div class="result-card">
+        <div class="result-icon">🏆</div>
+        <p class="eyebrow">CHALLENGE COMPLETED</p>
+        <h1>Well Done!</h1>
+        <p>Your results are ready.</p>
+        <div class="result-score" id="finalScore">0</div>
+        <p>Points earned</p>
+
+        <div class="result-details">
+          <div><strong id="correctCount">0</strong><span>Correct</span></div>
+          <div><strong id="wrongCount">0</strong><span>Incorrect</span></div>
+        </div>
+
+        <button id="playAgainBtn" class="primary-btn">Play Again</button>
+        <button id="homeBtn" class="secondary-btn">Back to Home</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>“Your word is a lamp unto my feet, and a light unto my path.”</p>
+      <small>Psalm 119:105 • BibleChallenge</small>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
